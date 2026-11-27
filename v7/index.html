@@ -1408,15 +1408,14 @@ html[lang=ar] .header__shop,html[lang=ar] .shop-float{letter-spacing:0;font-fami
 /* Compact accessibility controls and disclosure. */
 .skip-link{position:fixed;top:8px;left:8px;z-index:100;background:#fff;color:#001489;padding:12px;transform:translateY(-160%)}
 .skip-link:focus{transform:translateY(0)}
-.access-motion{min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid #001489;color:#001489;background:#fff;cursor:pointer;font-size:21px}
-.access-motion[aria-pressed=true]{background:#001489;color:#fff}
-.access-motion:focus-visible,.footer__commitment summary:focus-visible{outline:3px solid #e8235a;outline-offset:4px}
-.footer__commitment{border-top:1px solid #ffffff55;padding-block:20px;font-family:Cairo,sans-serif}
+.footer{padding-block-end:76px}
+.footer__commitment summary:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.footer__commitment{border-top:1px solid #ffffff55;padding-block:20px}
 .footer__commitment summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:16px;font-weight:700;line-height:1.7}
 .footer__commitment summary::-webkit-details-marker{display:none}
 .footer__commitment summary::after{content:'+';font-family:Outfit,sans-serif;font-size:26px;line-height:1}
 .footer__commitment[open] summary::after{content:'−'}
-.footer__commitment-content{max-width:850px;padding-top:14px;text-align:right;font-size:16px;line-height:1.9}
+.footer__commitment-content{max-width:850px;padding-top:14px;text-align:start;font-size:16px;line-height:1.9}
 .footer__commitment-content p+p{margin-top:12px}
 html.motion-paused *,html.motion-paused *:before,html.motion-paused *:after{animation:none!important;transition:none!important}
 html.motion-paused{scroll-behavior:auto}
@@ -1430,38 +1429,155 @@ html.motion-paused .curtain{display:none}
 .access-launch{width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#001489;color:white;border:2px solid white;box-shadow:0 5px 18px #00148955;cursor:pointer}
 .access-launch svg{width:30px;height:30px}
 .access-launch:focus-visible,.access-panel :focus-visible{outline:3px solid #e8235a;outline-offset:3px}
-.access-panel{position:absolute;bottom:66px;inset-inline-start:0;width:min(390px,calc(100vw - 40px));max-height:min(70vh,560px);overflow:auto;background:white;color:#001489;padding:20px;box-shadow:0 10px 34px #00148955;border:1px solid #001489}
+.access-panel{position:absolute;bottom:66px;inset-inline-start:0;width:min(366px,calc(100vw - 40px));max-height:min(calc(100dvh - 96px),540px);overflow:auto;background:white;color:var(--navy);box-shadow:0 10px 34px #00148955;border:1px solid var(--navy);overscroll-behavior:contain;scroll-padding-top:66px}
 .access-panel[hidden]{display:none}
-.access-panel h2{font-size:19px;line-height:1.35;margin:0 0 12px}
-.access-panel p{font-size:15px;line-height:1.7;margin:0 0 12px}
-.access-panel .access-motion{display:flex;width:100%;justify-content:space-between;gap:12px;padding:10px 12px;text-align:start;font-size:15px;font-weight:700;line-height:1.5}
-.access-panel .access-motion::after{content:'○';font-size:21px}
-.access-panel .access-motion[aria-pressed=true]::after{content:'✓'}
-.access-panel .access-close{position:absolute;top:12px;inset-inline-end:12px;width:40px;height:40px;background:none;color:inherit;border:0;cursor:pointer;font-size:26px}
-.access-panel h2{padding-inline-end:40px}
-@media(max-width:656px){.access-widget{bottom:16px;inset-inline-start:16px}.access-panel{width:min(390px,calc(100vw - 32px))}}
+.access-panel__head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-block:8px;padding-inline:16px 12px;background:var(--navy);color:white}
+.access-panel h2{flex:1;font-size:20px;line-height:1.3}
+.access-close,.access-back{flex:none;width:44px;height:44px;font-size:26px}
+.access-back svg{width:20px;height:20px;vertical-align:middle}
+html[dir=rtl] .access-back svg{transform:scaleX(-1)}
+.access-tools{display:grid;gap:14px;padding:14px}
+.access-tools[hidden]{display:none}
+.access-group h3{font-size:14px;line-height:1.4;margin-bottom:6px}
+.access-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.access-tool{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;min-height:48px;padding:7px;border:1px solid currentColor;font-size:14px;font-weight:700;line-height:1.4;text-align:start;overflow-wrap:anywhere}
+.access-tool__icon{display:grid;place-items:center;inline-size:24px;block-size:28px;background:#314da012;border-inline-start:2px solid currentColor}
+.access-tool__icon svg{inline-size:17px;block-size:17px}
+.access-tool::after{content:'';inline-size:12px;block-size:12px;border:1px solid currentColor;border-radius:50%}
+.access-tool:is([aria-pressed=true],[data-active]){background:var(--navy);color:white}
+.access-tool:is([aria-pressed=true],[data-active]) .access-tool__icon{background:#ffffff26}
+.access-tool[aria-pressed=true]::after{background:white;box-shadow:inset 0 0 0 2px var(--navy)}
+.access-tool:not([aria-pressed])::after{content:none}
+.access-tool__value{display:block;font-size:.86em;font-weight:600}
+.access-tool__value:empty{display:none}
+.access-tool:disabled{cursor:default;opacity:.8}
+.access-reset{min-height:44px;justify-self:start;padding:0 10px;text-decoration:underline;font-size:14px;font-weight:700}
+.access-status{font-size:14px;line-height:1.5}
+.access-status:empty{display:none}
+.access-outline{padding:14px}
+.access-outline ul{display:grid;gap:6px;list-style:none}
+.access-outline a{display:block;min-height:44px;padding:10px 12px;border:1px solid #314da060;border-inline-start:3px solid currentColor;font-size:15px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+.access-outline a:hover{text-decoration:underline;text-underline-offset:.2em}
+.access-outline a[data-level="2"]{margin-inline-start:8px}
+.access-outline a[data-level="3"]{margin-inline-start:16px}
+@media(max-width:656px){.access-widget{bottom:16px;inset-inline-start:16px}.access-panel{width:min(366px,calc(100vw - 32px))}}
+@media(max-width:360px){.access-tool{gap:4px;padding:5px}.access-tool__icon{inline-size:20px}.access-tool::after{inline-size:10px;block-size:10px}}
+
+html.access-larger :is(main :where(h1,h2,p,.journey-link,.hero-discover,.social-invite,.values-boxes li,.tile-info,.tile-sizes), .footer__commitment, .footer li a){zoom:var(--access-larger);overflow-wrap:anywhere}
+html.access-larger :is(.reach__stat,.chapter-bottom,.reach__note){flex-wrap:wrap}
+html.access-larger .hero-discover{max-width:calc(100% - 32px);white-space:normal;text-align:center}
+html.access-spacing :is(main p,main .values-boxes li,.footer__commitment p){line-height:var(--access-spacing)!important}
+html.access-align :is(main :where(h1,h2,p), .footer__commitment p){text-align:var(--access-align)!important}
+html.access-font :is(main :where(h1,h2,h3,p,.reach__from,.reach__number,.values-boxes li),.menu__links a, .footer, .access-panel){font-family:Arial,sans-serif!important;letter-spacing:normal!important}
+html.access-grayscale{filter:grayscale(1)}
+html.access-hide-images main :is(img,video,.reach__map svg,.tile__pat svg){visibility:hidden}
+html.access-hide-images .hero{background:#001489}
+html.access-hide-images :is(.life,.photos){display:none}
+html.access-links :is(main a,.footer a,.menu a,.header__shop,.shop-float){outline:2px solid currentColor;outline-offset:2px;text-decoration:underline;text-underline-offset:.2em}
+html.access-contrast{--navy:#000;--blue:#000}
+html.access-contrast :is(.chapter-head--pink,.values,.footer,.reach,.menu,.header__shop,.shop-float,.access-launch,.access-panel__head){background:#000;color:#fff}
+html.access-contrast :is(.hero__headline,.pattern-message,.tile-sizes){background:#000;color:#fff!important;opacity:1}
+html.access-contrast :is(.brand-statement,.chapter-head:not(.chapter-head--pink),.values-boxes li,.tile-info,.hero-discover,.access-panel){background:#fff;color:#000}
+html.access-contrast :is(.header__shop,.shop-float)::after{display:none}
+html[data-access-contrast=light] :is(.chapter-head--pink,.values,.footer,.reach,.menu,.hero__headline,.pattern-message,.tile-sizes){background:#fff;color:#000!important}
+html[data-access-contrast=light] :is(.footer,.menu) :is(a,button):hover{color:#000}
+html[data-access-contrast=dark] :is(.brand-statement,.chapter-head:not(.chapter-head--pink),.values-boxes li,.tile-info,.hero-discover){background:#000;color:#fff}
+:is(main,footer) :focus-visible[tabindex="-1"]{outline:2px solid currentColor;outline-offset:4px}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent" data-i18n="skipContent">Skip to content</a>
 <header class="header" id="header"><a href="#top" aria-label="Kinza"><span class="wm"></span></a><div class="header__actions"><div class="lang-toggle" id="langToggle" role="group" aria-label="Language"><button type="button" data-l="en" lang="en" aria-pressed="true">EN</button><button type="button" data-l="ar" lang="en" aria-pressed="false">AR</button></div><a class="header__shop" href="https://kinzabev.shop" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-i18n="shopNow">Shop now</span></a><button class="burger" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button></div></header>
-<div class="access-widget" id="accessWidget"><button class="access-launch" id="accessLaunch" type="button" aria-expanded="false" aria-controls="accessPanel" data-i18n-label="accessibility" aria-label="Accessibility"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><path d="M4 8l8 1 8-1M12 9v5m0 0-4 7m4-7 4 7"/></svg></button><section class="access-panel" id="accessPanel" hidden aria-labelledby="accessTitle"><button class="access-close" id="accessClose" type="button" data-i18n-label="close" aria-label="Close">×</button><h2 id="accessTitle" data-i18n="commitTitle">Our commitment to people with disabilities</h2><p data-i18n="commitFirst">Guided by equal opportunity and a welcoming approach to people with disabilities, Al Jameel International Companies is committed to inclusion and to attracting and employing people with disabilities to ensure an inclusive and diverse workplace.</p><p data-i18n="commitSecond">We are proud of our contributions over the years through community initiatives and accommodations, including moral and material support for employing people with disabilities across departments.</p><button class="access-motion" id="motionToggle" type="button" aria-pressed="false"><span data-i18n="motionLabel">Reduce motion</span></button></section></div>
+<div class="access-widget" id="accessWidget"><button class="access-launch" id="accessLaunch" type="button" aria-expanded="false" aria-controls="accessPanel" data-i18n-label="accessibility" aria-label="Accessibility"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="3.5" r="1.8"/><path d="M4 8l8 1 8-1M12 9v5m0 0-4 7m4-7 4 7"/></svg></button><section class="access-panel" id="accessPanel" hidden aria-labelledby="accessTitle">
+    <div class="access-panel__head">
+      <button class="access-back" id="accessBack" type="button" hidden data-i18n-label="accessBack" aria-label="Back to accessibility">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>
+      </button>
+      <h2 id="accessTitle" data-i18n="accessibility">Accessibility</h2>
+      <button class="access-close" id="accessClose" type="button" data-i18n-label="close" aria-label="Close">×</button>
+    </div>
+    <div class="access-tools" id="accessTools">
+      <div class="access-group" role="group" aria-labelledby="accessText">
+        <h3 id="accessText" data-i18n="accessText">Text</h3>
+        <div class="access-grid">
+          <button class="access-tool" type="button" data-access="larger">
+            <span class="access-tool__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l4-10 4 10M4.5 13h5M12 5h9m-4.5 0v12m-2 0h4"/></svg></span>
+            <span><span data-i18n="accessLarger">Text size</span><span class="access-tool__value" aria-live="polite"></span></span>
+          </button>
+          <button class="access-tool" type="button" data-access="spacing">
+            <span class="access-tool__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12M4 4v16m-2-2 2 2 2-2M2 6l2-2 2 2"/></svg></span>
+            <span><span data-i18n="accessSpacing">Line height</span><span class="access-tool__value" aria-live="polite"></span></span>
+          </button>
+          <button class="access-tool" type="button" data-access="align">
+            <span class="access-tool__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 10h10M4 15h16M4 20h10"/></svg></span>
+            <span><span data-i18n="accessAlign">Text alignment</span><span class="access-tool__value" aria-live="polite"></span></span>
+          </button>
+          <button class="access-tool" type="button" data-access="font" aria-pressed="false">
+            <span class="access-tool__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18l4.5-12L11 18M4 13h5"/><circle cx="16.5" cy="14" r="3.5"/><path d="M20 10.5V18"/></svg></span>
+            <span data-i18n="accessFont">Readable font</span>
+          </button>
+        </div>
+      </div>
+      <div class="access-group" role="group" aria-labelledby="accessVisual">
+        <h3 id="accessVisual" data-i18n="accessVisual">Visual</h3>
+        <div class="access-grid">
+          <button class="access-tool" type="button" data-access="contrast">
+            <span class="access-tool__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></span>
+            <span><span data-i18n="accessContrast">Contrast</span><span class="access-tool__value" aria-live="polite"></span></span>
+          </button>
+          <button class="access-tool" type="button" data-access="grayscale" aria-pressed="false">
+            <span class="access-tool__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 4 6.5 7.5 6.5 11.5a6.5 6.5 0 1 1-13 0C5.5 10.5 10 7 12 3z"/><path d="M12 9c1.3 2 3.5 3.8 3.5 5.5a3.5 3.5 0 1 1-7 0c0-1.7 2.2-3.5 3.5-5.5z" fill="currentColor"/></svg></span>
+            <span data-i18n="accessGrayscale">Grayscale</span>
+          </button>
+          <button class="access-tool" type="button" data-access="hide-images" aria-pressed="false">
+            <span class="access-tool__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M3 8v11h14M8 5h13v11M3 16l4-4 3 3m4-1 2-2 5 5"/></svg></span>
+            <span data-i18n="accessHideImages">Hide images</span>
+          </button>
+          <button class="access-tool" id="motionToggle" type="button" aria-pressed="false">
+            <span class="access-tool__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h4m-5 4h5m-4 4h4m4-10h2v12h-2zm6 0h2v12h-2z"/></svg></span>
+            <span data-i18n="motionLabel">Pause animations</span>
+          </button>
+        </div>
+      </div>
+      <div class="access-group" role="group" aria-labelledby="accessNavigation">
+        <h3 id="accessNavigation" data-i18n="accessNavigation">Reading and navigation</h3>
+        <div class="access-grid">
+          <button class="access-tool" id="accessRead" type="button" aria-pressed="false">
+            <span class="access-tool__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9H3zm13-.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/></svg></span>
+            <span data-i18n="accessRead">Read aloud</span>
+          </button>
+          <button class="access-tool" type="button" data-access="links" aria-pressed="false">
+            <span class="access-tool__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5l4-4m-6 .5l-3 3a4 4 0 0 0 5.7 5.7l3-3m2.3-1.7 3-3A4 4 0 0 0 13.3 5.3l-3 3"/></svg></span>
+            <span data-i18n="accessLinks">Highlight links</span>
+          </button>
+          <button class="access-tool" id="accessStructure" type="button" aria-controls="accessOutline" aria-expanded="false">
+            <span class="access-tool__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M4 5h.01M4 12h.01M4 19h.01" stroke-width="3"/></svg></span>
+            <span data-i18n="accessStructure">Page structure</span>
+          </button>
+        </div>
+      </div>
+      <button class="access-reset" id="accessReset" type="button" data-i18n="accessReset">Reset settings</button>
+      <p class="access-status" id="accessStatus" role="status"></p>
+    </div>
+    <nav class="access-outline" id="accessOutline" aria-labelledby="accessTitle" hidden><ul></ul></nav>
+  </section>
+</div>
 <a class="shop-float" id="shopFloat" href="https://kinzabev.shop" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-i18n="shopNow">Shop now</span></a>
 <nav class="menu" id="menu" data-i18n-label="menu" aria-label="Menu"><div class="menu__links" id="menuLinks"></div><div class="menu__foot"><div class="menu__group"><button class="chip" id="langBtn" data-i18n="lang">العربية</button><a class="chip chip--fill" href="https://kinzabev.shop" target="_blank" rel="noopener" data-i18n="shop">Shop online</a></div><div class="menu__social" id="menuSocial"></div></div></nav>
 <main id="mainContent" tabindex="-1">
-<section class="hero" id="top" aria-label="Kinza"><div class="hero__media film-media" id="heroMedia" aria-hidden="true"><picture><source media="(max-aspect-ratio:1/1)" srcset="../assets/videos/v7-2026-09-13/hero-portrait.jpg"><img src="../assets/videos/v7-2026-09-13/hero-landscape.jpg" alt="" fetchpriority="high" width="1920" height="1080"></picture></div><h1 class="hero__headline" data-i18n="heroHeadline">THE SPARK OF BRILLIANCE</h1><a class="hero-discover" href="#productStory" data-i18n="discover">Explore the flavors</a><div class="curtain" id="curtain"></div></section>
-<section class="brand-statement" aria-labelledby="brandStatement"><div class="brand-statement__inner"><h2 id="brandStatement" data-i18n="brand_claim">The fastest-growing soft beverage brand in the world.</h2><p class="brand-intro" data-i18n="brand_refresh">We provide authentic refreshment to inspire brilliant stories and experiences.</p></div></section>
-<div class="chapter-head" id="productStory"><p class="eyebrow" data-i18n="world">A world of flavor</p><h2 data-i18n="v7_flavors">TEN FLAVORS. FIND YOURS.</h2><div class="chapter-bottom"><p data-i18n="v7_explore">Explore the flavors. Discover their patterns.</p><a class="journey-link" href="https://kinzabev.shop" target="_blank" rel="noopener"><span data-i18n="shopNow">Shop now</span><span aria-hidden="true">↗</span></a></div></div>
+<section class="hero" id="top" aria-label="Kinza"><div class="hero__media film-media" id="heroMedia" aria-hidden="true"><picture><source media="(max-aspect-ratio:1/1)" srcset="../assets/videos/v7-2026-09-13/hero-portrait.jpg"><img src="../assets/videos/v7-2026-09-13/hero-landscape.jpg" alt="" fetchpriority="high" width="1920" height="1080"></picture></div><h1 id="heroHeadline" tabindex="-1" class="hero__headline" data-i18n="heroHeadline">THE SPARK OF BRILLIANCE</h1><a class="hero-discover" href="#productStory" data-i18n="discover">Explore the flavors</a><div class="curtain" id="curtain"></div></section>
+<section class="brand-statement" aria-labelledby="brandStatement"><div class="brand-statement__inner"><h2 id="brandStatement" tabindex="-1" data-i18n="brand_claim">The fastest-growing soft beverage brand in the world.</h2><p class="brand-intro" data-i18n="brand_refresh">We provide authentic refreshment to inspire brilliant stories and experiences.</p></div></section>
+<div class="chapter-head" id="productStory"><p class="eyebrow" data-i18n="world">A world of flavor</p><h2 id="flavorStoryTitle" tabindex="-1" data-i18n="v7_flavors">TEN FLAVORS. FIND YOURS.</h2><div class="chapter-bottom"><p data-i18n="v7_explore">Explore the flavors. Discover their patterns.</p><a class="journey-link" href="https://kinzabev.shop" target="_blank" rel="noopener"><span data-i18n="shopNow">Shop now</span><span aria-hidden="true">↗</span></a></div></div>
 
 <section hidden class="pop" id="pop" data-i18n-label="flavorLabel" aria-label="Flavors"><div class="pop__media film-media" id="popMedia" aria-hidden="true"><picture><source media="(max-aspect-ratio:1/1)" srcset="../assets/videos/campaign/typography-portrait.jpg"><img src="../assets/videos/campaign/typography-landscape.jpg" alt="" loading="lazy" width="1920" height="1080"></picture></div></section>
-<section id="flavors"><h2 class="sr-only" data-i18n="flavors">Ten flavors. Full attitude.</h2><div class="cans"><div class="cans__in" id="tiles"></div></div></section>
-<div class="chapter-head chapter-head--pink"><h2 data-i18n="brand_resemble">WE RESEMBLE NO ONE.</h2><p data-i18n="life">Made for your kind of life</p><div class="social-invite"><span data-i18n="v7_follow">Follow Kinza</span><div id="lifeSocial"></div></div></div>
+<section id="flavors"><h2 id="flavorsTitle" tabindex="-1" class="sr-only" data-i18n="flavors">Ten flavors. Full attitude.</h2><div class="cans"><div class="cans__in" id="tiles"></div></div></section>
+<div class="chapter-head chapter-head--pink"><h2 id="lifestyleTitle" tabindex="-1" data-i18n="brand_resemble">WE RESEMBLE NO ONE.</h2><p data-i18n="life">Made for your kind of life</p><div class="social-invite"><span data-i18n="v7_follow">Follow Kinza</span><div id="lifeSocial"></div></div></div>
 <section class="life" id="life" data-i18n-label="life" aria-label="Made for your kind of life"><div class="wall" id="lifeIn"></div></section>
-<section class="values" id="values" aria-labelledby="valuesTitle"><div class="values__inner"><div class="values__head"><h2 id="valuesTitle" data-i18n="values_title">Rooted in our values.</h2><p class="values__intro" data-i18n="values_intro">Treasured in our culture. Lived through the way we make, create and care.</p></div><ul class="values-boxes"><li data-i18n="value_0">Quality</li><li data-i18n="value_1">Integrity</li><li data-i18n="value_2">Innovation</li><li data-i18n="value_3">Customer satisfaction</li><li data-i18n="value_4">Food safety</li><li data-i18n="value_5">Passion for flavor</li><li data-i18n="value_6">Responsibility</li></ul></div></section>
+<section class="values" id="values" aria-labelledby="valuesTitle"><div class="values__inner"><div class="values__head"><h2 id="valuesTitle" tabindex="-1" data-i18n="values_title">Rooted in our values.</h2><p class="values__intro" data-i18n="values_intro">Treasured in our culture. Lived through the way we make, create and care.</p></div><ul class="values-boxes"><li data-i18n="value_0">Quality</li><li data-i18n="value_1">Integrity</li><li data-i18n="value_2">Innovation</li><li data-i18n="value_3">Customer satisfaction</li><li data-i18n="value_4">Food safety</li><li data-i18n="value_5">Passion for flavor</li><li data-i18n="value_6">Responsibility</li></ul></div></section>
 <!-- Global reach: the map shows representative connections, not an exhaustive market list. -->
 <section class="reach" id="world" aria-labelledby="reachTitle">
   <div class="reach__head">
-    <h2 class="reach__title display" id="reachTitle"><span class="reach__from" data-i18n="reach_from">From Saudi Arabia</span><span data-i18n="reach_world">To the world.</span></h2>
+    <h2 class="reach__title display" id="reachTitle" tabindex="-1"><span class="reach__from" data-i18n="reach_from">From Saudi Arabia</span><span data-i18n="reach_world">To the world.</span></h2>
     <p class="reach__stat"><span class="reach__number" dir="ltr">70+</span><span class="reach__countries" data-i18n="reach_countries">countries and growing</span></p>
   </div>
   <div class="reach__map" aria-hidden="true">
@@ -1478,7 +1594,13 @@ html.motion-paused .curtain{display:none}
 </section>
 <section class="photos" id="products" data-i18n-label="productLabel" aria-label="Product photography"><div class="photos__in" id="productsIn"></div></section>
 </main>
-<footer class="footer" id="links"><div class="footer__grid"><div><h3 data-i18n="f_explore">Explore</h3><ul id="footLinks"></ul></div><div class="footer__aside"><a class="footer__back" href="#top" data-i18n-label="back" aria-label="Back to top">↑</a><div class="footer__social" id="footSocial"></div></div></div><details class="footer__commitment" lang="ar" dir="rtl"><summary>التزامنا تجاه الأشخاص ذوي الإعاقة</summary><div class="footer__commitment-content"><p>انطلاقًا من مبدأ تكافؤ الفرص والترحيب بالأشخاص ذوي الاعاقة، تتبنى شركات الجميل العالمية مبدأ دمج الأشخاص ذوي الاعاقة والعمل على استقطابهم وتوظيفهم لضمان بيئة عمل شاملة ومتنوعة.</p><p>كما نعتز بإسهاماتنا وما قدمناه على مدار السنوات الماضية من مبادرات مجتمعية وترتيبات تيسيرية من دعم معنوي ومادي لتوظيف الأشخاص ذوي الإعاقة في مختلف الإدارات والأقسام.</p></div></details><div class="footer__bottom"><span class="footer__copyright"><span>© 2026</span><span class="wm" aria-label="Kinza"></span></span><span data-i18n="f_made">Designed, born and made in Saudi Arabia</span></div></footer>
+<footer class="footer" id="links"><div class="footer__grid"><div><h3 id="footerExplore" tabindex="-1" data-i18n="f_explore">Explore</h3><ul id="footLinks"></ul></div><div class="footer__aside"><a class="footer__back" href="#top" data-i18n-label="back" aria-label="Back to top">↑</a><div class="footer__social" id="footSocial"></div></div></div><details class="footer__commitment">
+  <summary id="accessibilityStatement" data-i18n="commitTitle">Our commitment to people with disabilities</summary>
+  <div class="footer__commitment-content">
+    <p data-i18n="commitFirst">Guided by equal opportunity and a welcoming approach to people with disabilities, Kinza is committed to inclusion and to attracting and employing people with disabilities to ensure an inclusive and diverse workplace.</p>
+    <p data-i18n="commitSecond">We are proud of our contributions over the years through community initiatives and accommodations, including moral and material support for employing people with disabilities across departments.</p>
+  </div>
+</details><div class="footer__bottom"><span class="footer__copyright"><span>© 2026</span><span class="wm" aria-label="Kinza"></span></span><span data-i18n="f_made">Designed, born and made in Saudi Arabia</span></div></footer>
 
 <script>
   const T = {
@@ -1514,10 +1636,37 @@ html.motion-paused .curtain{display:none}
   T.accessibility = {en:'Accessibility',ar:'إمكانية الوصول'};
   T.close = {en:'Close',ar:'إغلاق'};
   T.commitTitle = {en:'Our commitment to people with disabilities',ar:'التزامنا تجاه الأشخاص ذوي الإعاقة'};
-  T.commitFirst = {en:'Guided by equal opportunity and a welcoming approach to people with disabilities, Al Jameel International Companies is committed to inclusion and to attracting and employing people with disabilities to ensure an inclusive and diverse workplace.',ar:'انطلاقًا من مبدأ تكافؤ الفرص والترحيب بالأشخاص ذوي الاعاقة، تتبنى شركات الجميل العالمية مبدأ دمج الأشخاص ذوي الاعاقة والعمل على استقطابهم وتوظيفهم لضمان بيئة عمل شاملة ومتنوعة.'};
+  T.commitFirst = {en:'Guided by equal opportunity and a welcoming approach to people with disabilities, Kinza is committed to inclusion and to attracting and employing people with disabilities to ensure an inclusive and diverse workplace.',ar:'انطلاقًا من مبدأ تكافؤ الفرص والترحيب بالأشخاص ذوي الاعاقة، تتبنى كينزا مبدأ دمج الأشخاص ذوي الاعاقة والعمل على استقطابهم وتوظيفهم لضمان بيئة عمل شاملة ومتنوعة.'};
   T.commitSecond = {en:'We are proud of our contributions over the years through community initiatives and accommodations, including moral and material support for employing people with disabilities across departments.',ar:'كما نعتز بإسهاماتنا وما قدمناه على مدار السنوات الماضية من مبادرات مجتمعية وترتيبات تيسيرية من دعم معنوي ومادي لتوظيف الأشخاص ذوي الإعاقة في مختلف الإدارات والأقسام.'};
   T.skipContent = {en:'Skip to content',ar:'انتقل إلى المحتوى'};
-  T.motionLabel = {en:'Reduce motion',ar:'تقليل الحركة'};
+  Object.assign(T, {
+    accessText:{en:'Text',ar:'النص'},
+    accessLarger:{en:'Text size',ar:'حجم النص'},
+    accessSpacing:{en:'Line height',ar:'تباعد الأسطر'},
+    accessAlign:{en:'Text alignment',ar:'محاذاة النص'},
+    accessStart:{en:'Start',ar:'البداية'},
+    accessEnd:{en:'End',ar:'النهاية'},
+    accessFont:{en:'Readable font',ar:'خط سهل القراءة'},
+    accessVisual:{en:'Visual',ar:'العرض'},
+    accessContrast:{en:'Contrast',ar:'التباين'},
+    accessHigh:{en:'High',ar:'عالٍ'},
+    accessLight:{en:'Light',ar:'فاتح'},
+    accessDark:{en:'Dark',ar:'داكن'},
+    accessGrayscale:{en:'Grayscale',ar:'تدرّج رمادي'},
+    accessHideImages:{en:'Hide images',ar:'إخفاء الصور'},
+    motionLabel:{en:'Pause animations',ar:'إيقاف الحركة'},
+    motionSystem:{en:'Animations are paused by your device settings.',ar:'الحركة متوقفة حسب إعدادات جهازك.'},
+    accessNavigation:{en:'Reading and navigation',ar:'القراءة والتنقّل'},
+    accessStructure:{en:'Page structure',ar:'هيكل الصفحة'},
+    accessBack:{en:'Back to accessibility',ar:'العودة إلى إمكانية الوصول'},
+    accessDefault:{en:'Default',ar:'افتراضي'},
+    accessRead:{en:'Read aloud',ar:'القراءة بصوت عالٍ'},
+    accessSpeechError:{en:'Read aloud is unavailable for this language on this device.',ar:'القراءة بصوت عالٍ غير متاحة لهذه اللغة على هذا الجهاز.'},
+    accessLinks:{en:'Highlight links',ar:'تمييز الروابط'},
+    accessReset:{en:'Reset settings',ar:'إعادة ضبط الإعدادات'},
+    accessResetDone:{en:'Accessibility settings reset.',ar:'تمت إعادة ضبط إعدادات إمكانية الوصول.'},
+    accessSaveError:{en:'Your browser prevented this setting from being saved.',ar:'لم يسمح المتصفح بحفظ هذا الإعداد.'}
+  });
   T.heroHeadline = { en:'THE SPARK OF BRILLIANCE', ar:'شرارة الإبداع' };
   T.scrollLeft = { en:'Scroll left', ar:'مرر لليسار' };
   T.scrollRight = { en:'Scroll right', ar:'مرر لليمين' };
@@ -1624,17 +1773,185 @@ html.motion-paused .curtain{display:none}
   let savedReduced = false;
   try { savedReduced = localStorage.getItem('kinza-reduce-motion') === 'true'; } catch (_) {}
   const reduced = systemReduced || savedReduced;
-  document.documentElement.classList.toggle('motion-paused', reduced);
+  const root = document.documentElement;
+  root.classList.toggle('motion-paused', reduced);
   const motionToggle = document.getElementById('motionToggle');
-  const accessLaunch = document.getElementById('accessLaunch'), accessPanel = document.getElementById('accessPanel');
-  function setAccess(open) { accessPanel.hidden = !open; accessLaunch.setAttribute('aria-expanded', String(open)); if (!open) accessLaunch.focus(); }
+  const accessLaunch = document.getElementById('accessLaunch');
+  const accessPanel = document.getElementById('accessPanel');
+  const accessClose = document.getElementById('accessClose');
+  const accessRead = document.getElementById('accessRead');
+  const accessStatus = document.getElementById('accessStatus');
+  const accessTools = [...accessPanel.querySelectorAll('[data-access]')];
+  const accessToolList = document.getElementById('accessTools');
+  const accessStructure = document.getElementById('accessStructure');
+  const accessBack = document.getElementById('accessBack');
+  const accessTitle = document.getElementById('accessTitle');
+  const accessOutline = document.getElementById('accessOutline');
+  const accessOutlineList = accessOutline.querySelector('ul');
+  const accessPreferenceKey = 'kinza-access-tools';
+  const accessReturnKey = 'kinza-access-return';
+  const accessOptions = {
+    larger: [[1.25,'125%'], [1.5,'150%'], [1.75,'175%'], [2,'200%']],
+    spacing: [[1.6,'1.6×'], [1.85,'1.85×'], [2.1,'2.1×']],
+    align: [['start','accessStart'], ['end','accessEnd']],
+    contrast: [['high','accessHigh'], ['light','accessLight'], ['dark','accessDark']]
+  };
+  const accessPreferences = new Map();
+  try {
+    const stored = JSON.parse(localStorage.getItem(accessPreferenceKey));
+    accessTools.forEach(tool => {
+      const option = tool.dataset.access;
+      const max = accessOptions[option]?.length || 1;
+      const level = Array.isArray(stored) ? Number(stored.includes(option)) : stored?.[option];
+      if (Number.isInteger(level) && level > 0 && level <= max) accessPreferences.set(option, level);
+    });
+  } catch (_) {}
+
+  function refreshAccessTools() {
+    accessTools.forEach(tool => {
+      const option = tool.dataset.access;
+      const level = accessPreferences.get(option) || 0;
+      root.classList.toggle('access-' + option, level > 0);
+      const options = accessOptions[option];
+      if (!options) {
+        tool.setAttribute('aria-pressed', String(level > 0));
+        return;
+      }
+      const [value, label] = options[level - 1] || ['', 'accessDefault'];
+      tool.toggleAttribute('data-active', level > 0);
+      tool.querySelector('.access-tool__value').textContent = T[label] ? tr(label) : label;
+      if (option === 'contrast') root.dataset.accessContrast = value;
+      else root.style.setProperty('--access-' + option, value);
+    });
+  }
+  function saveAccessTools() {
+    try {
+      localStorage.setItem(accessPreferenceKey, JSON.stringify(Object.fromEntries(accessPreferences)));
+    } catch (_) { accessStatus.textContent = tr('accessSaveError'); }
+  }
+  accessTools.forEach(tool => tool.addEventListener('click', () => {
+    const option = tool.dataset.access;
+    const max = accessOptions[option]?.length || 1;
+    const next = ((accessPreferences.get(option) || 0) + 1) % (max + 1);
+    if (next) accessPreferences.set(option, next);
+    else accessPreferences.delete(option);
+    accessStatus.textContent = '';
+    refreshAccessTools();
+    saveAccessTools();
+  }));
+  refreshAccessTools();
+
+  function buildAccessOutline() {
+    const links = [...document.querySelectorAll('main :is(h1[id],h2[id],h3[id]), #footerExplore, #accessibilityStatement')];
+    accessOutlineList.replaceChildren(...links.filter(target => target.getClientRects().length && !target.closest('[aria-hidden=true]')).map(target => {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '#' + target.id;
+      link.dataset.level = target.tagName[0] === 'H' ? target.tagName[1] : '3';
+      link.textContent = target.innerText.replace(/\s+/g, ' ').trim();
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (target.tagName === 'SUMMARY') target.parentElement.open = true;
+        setAccess(false, target);
+      });
+      item.append(link);
+      return item;
+    }));
+  }
+  function showAccessOutline(show, focus) {
+    if (show) buildAccessOutline();
+    accessOutline.hidden = !show;
+    accessToolList.hidden = show;
+    accessBack.hidden = !show;
+    accessStructure.setAttribute('aria-expanded', String(show));
+    accessTitle.dataset.i18n = show ? 'accessStructure' : 'accessibility';
+    accessTitle.textContent = tr(accessTitle.dataset.i18n);
+    if (focus) focus.focus();
+  }
+  function setAccess(open, focus = open ? accessClose : accessLaunch) {
+    if (!open && !accessOutline.hidden) showAccessOutline(false);
+    accessPanel.hidden = !open;
+    accessLaunch.setAttribute('aria-expanded', String(open));
+    focus.focus({ preventScroll:true });
+  }
   accessLaunch.addEventListener('click', () => setAccess(accessPanel.hidden));
-  document.getElementById('accessClose').addEventListener('click', () => setAccess(false));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !accessPanel.hidden) setAccess(false); });
+  accessClose.addEventListener('click', () => setAccess(false));
+  accessStructure.addEventListener('click', () => showAccessOutline(true, accessBack));
+  accessBack.addEventListener('click', () => showAccessOutline(false, accessStructure));
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || accessPanel.hidden) return;
+    if (accessOutline.hidden) setAccess(false);
+    else showAccessOutline(false, accessStructure);
+  });
   motionToggle.setAttribute('aria-pressed', String(reduced));
   if (systemReduced) motionToggle.disabled = true;
-  motionToggle.addEventListener('click', () => {
-    try { localStorage.setItem('kinza-reduce-motion', String(!reduced)); location.reload(); } catch (_) {}
+
+  // The page's animation controllers read the motion preference at startup.
+  function changeMotion(enabled, returnTo) {
+    try {
+      localStorage.setItem('kinza-reduce-motion', String(enabled));
+    } catch (_) {
+      accessStatus.textContent = tr('accessSaveError');
+      return;
+    }
+    try { sessionStorage.setItem(accessReturnKey, returnTo); } catch (_) {}
+    location.reload();
+  }
+  motionToggle.addEventListener('click', () => changeMotion(!savedReduced, 'motion'));
+  let returnToAccess;
+  try {
+    returnToAccess = sessionStorage.getItem(accessReturnKey);
+    sessionStorage.removeItem(accessReturnKey);
+  } catch (_) {}
+
+  const speech = window.speechSynthesis;
+  let readSession = 0;
+  let spokenLine;
+  function stopReading() {
+    ++readSession;
+    if (spokenLine) speech.cancel();
+    spokenLine = null;
+    accessRead.setAttribute('aria-pressed', 'false');
+  }
+  accessRead.addEventListener('click', () => {
+    if (spokenLine) { stopReading(); return; }
+    accessStatus.textContent = '';
+    const voices = speech?.getVoices() || [];
+    const voice = voices.find(option => option.lang.toLowerCase().split('-')[0] === lang);
+    if (!speech || !window.SpeechSynthesisUtterance || (voices.length && !voice)) {
+      accessStatus.textContent = tr('accessSpeechError');
+      return;
+    }
+    const lines = [...document.querySelectorAll('main h1, main h2, main p, .values-boxes li, main .tile, main a, .footer__commitment summary, .footer__commitment[open] p, .footer li a')]
+      .filter(el => el.getClientRects().length && !el.closest('[aria-hidden=true]'))
+      .map(el => (el.getAttribute('aria-label') || el.textContent).trim())
+      .filter(Boolean);
+    const session = ++readSession;
+    function speakNext(index) {
+      if (session !== readSession) return;
+      if (index === lines.length) { stopReading(); return; }
+      spokenLine = new SpeechSynthesisUtterance(lines[index]);
+      spokenLine.lang = voice?.lang || (lang === 'ar' ? 'ar-SA' : 'en');
+      if (voice) spokenLine.voice = voice;
+      spokenLine.onend = () => speakNext(index + 1);
+      spokenLine.onerror = () => {
+        if (session !== readSession) return;
+        stopReading();
+        accessStatus.textContent = tr('accessSpeechError');
+      };
+      speech.speak(spokenLine);
+    }
+    accessRead.setAttribute('aria-pressed', 'true');
+    speakNext(0);
+  });
+  const accessReset = document.getElementById('accessReset');
+  accessReset.addEventListener('click', () => {
+    stopReading();
+    accessStatus.textContent = tr('accessResetDone');
+    accessPreferences.clear();
+    refreshAccessTools();
+    saveAccessTools();
+    if (savedReduced) changeMotion(false, 'reset');
   });
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -2116,12 +2433,17 @@ html.motion-paused .curtain{display:none}
   document.getElementById('footSocial').innerHTML = SOCIAL.map(([href, k, d]) => `<a href="${href}" target="_blank" rel="noopener" aria-label="${T[k].en}">${ico(d)}</a>`).join('');
   function applyLang(next) {
     if (!supportedLanguage(next)) return;
+    if (lang !== next) stopReading();
     lang = next;
     document.documentElement.lang = lang; document.documentElement.dir = languageDirection(lang);
     document.querySelectorAll('[data-i18n]').forEach(el => { if (T[el.dataset.i18n]) el.textContent = tr(el.dataset.i18n); });
     document.getElementById('menuBtn').setAttribute('aria-label', tr('menu'));
 
     document.querySelectorAll('[data-i18n-label]').forEach(el => el.setAttribute('aria-label', tr(el.dataset.i18nLabel)));
+    refreshAccessTools();
+    if (!accessOutline.hidden) buildAccessOutline();
+    if (systemReduced) motionToggle.title = tr('motionSystem');
+    accessStatus.textContent = returnToAccess === 'reset' ? tr('accessResetDone') : '';
     buildStrips(); buildTiles();
     document.querySelectorAll('#menuSocial a,#footSocial a,#lifeSocial a').forEach((a,i)=>a.setAttribute('aria-label',tr(SOCIAL[i%SOCIAL.length][1])));
     document.getElementById('langToggle').setAttribute('aria-label', tr('chooseLanguage'));
@@ -2133,7 +2455,7 @@ html.motion-paused .curtain{display:none}
     pendingLanguage = next;
     if (languageTransition) return;
     if (next === lang) { pendingLanguage = null; return; }
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) {
+    if (reduced || !Element.prototype.animate) {
       applyLang(next); pendingLanguage = null; return;
     }
     languageTransition = true;
@@ -2183,6 +2505,10 @@ html.motion-paused .curtain{display:none}
     const q = new URLSearchParams(location.search).get('lang');
     let saved = null; try { saved = localStorage.getItem('kinza-lang-choice'); } catch (_) {}
     applyLang(supportedLanguage(q) ? q : (supportedLanguage(saved) ? saved : detectLanguage()));
+    if (returnToAccess) {
+      setAccess(true, returnToAccess === 'reset' ? accessReset : motionToggle);
+      returnToAccess = null;
+    }
     document.getElementById('langToggle').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) chooseLanguage(b.dataset.l); });
     document.getElementById('langBtn').addEventListener('click', () => chooseLanguage(lang === 'ar' ? 'en' : 'ar'));
     watch();
