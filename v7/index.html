@@ -1409,12 +1409,8 @@ html[lang=ar] .header__shop,html[lang=ar] .shop-float{letter-spacing:0;font-fami
 .skip-link{position:fixed;top:8px;left:8px;z-index:100;background:#fff;color:#001489;padding:12px;transform:translateY(-160%)}
 .skip-link:focus{transform:translateY(0)}
 .footer{padding-block-end:76px}
-.footer__commitment summary:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .footer__commitment{border-top:1px solid #ffffff55;padding-block:20px}
-.footer__commitment summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:16px;font-weight:700;line-height:1.7}
-.footer__commitment summary::-webkit-details-marker{display:none}
-.footer__commitment summary::after{content:'+';font-family:Outfit,sans-serif;font-size:26px;line-height:1}
-.footer__commitment[open] summary::after{content:'−'}
+.footer__commitment h2{font-size:16px;font-weight:700;line-height:1.7}
 .footer__commitment-content{max-width:850px;padding-top:14px;text-align:start;font-size:16px;line-height:1.9}
 .footer__commitment-content p+p{margin-top:12px}
 html.motion-paused *,html.motion-paused *:before,html.motion-paused *:after{animation:none!important;transition:none!important}
@@ -1594,13 +1590,13 @@ html[data-access-contrast=dark] :is(.brand-statement,.chapter-head:not(.chapter-
 </section>
 <section class="photos" id="products" data-i18n-label="productLabel" aria-label="Product photography"><div class="photos__in" id="productsIn"></div></section>
 </main>
-<footer class="footer" id="links"><div class="footer__grid"><div><h3 id="footerExplore" tabindex="-1" data-i18n="f_explore">Explore</h3><ul id="footLinks"></ul></div><div class="footer__aside"><a class="footer__back" href="#top" data-i18n-label="back" aria-label="Back to top">↑</a><div class="footer__social" id="footSocial"></div></div></div><details class="footer__commitment">
-  <summary id="accessibilityStatement" data-i18n="commitTitle">Our commitment to people with disabilities</summary>
+<footer class="footer" id="links"><div class="footer__grid"><div><h3 id="footerExplore" tabindex="-1" data-i18n="f_explore">Explore</h3><ul id="footLinks"></ul></div><div class="footer__aside"><a class="footer__back" href="#top" data-i18n-label="back" aria-label="Back to top">↑</a><div class="footer__social" id="footSocial"></div></div></div><section class="footer__commitment" aria-labelledby="accessibilityStatement">
+  <h2 id="accessibilityStatement" tabindex="-1" data-i18n="commitTitle">Our commitment to people with disabilities</h2>
   <div class="footer__commitment-content">
     <p data-i18n="commitFirst">Guided by equal opportunity and a welcoming approach to people with disabilities, Kinza is committed to inclusion and to attracting and employing people with disabilities to ensure an inclusive and diverse workplace.</p>
     <p data-i18n="commitSecond">We are proud of our contributions over the years through community initiatives and accommodations, including moral and material support for employing people with disabilities across departments.</p>
   </div>
-</details><div class="footer__bottom"><span class="footer__copyright"><span>© 2026</span><span class="wm" aria-label="Kinza"></span></span><span data-i18n="f_made">Designed, born and made in Saudi Arabia</span></div></footer>
+</section><div class="footer__bottom"><span class="footer__copyright"><span>© 2026</span><span class="wm" aria-label="Kinza"></span></span><span data-i18n="f_made">Designed, born and made in Saudi Arabia</span></div></footer>
 
 <script>
   const T = {
@@ -1847,11 +1843,10 @@ html[data-access-contrast=dark] :is(.brand-statement,.chapter-head:not(.chapter-
       const item = document.createElement('li');
       const link = document.createElement('a');
       link.href = '#' + target.id;
-      link.dataset.level = target.tagName[0] === 'H' ? target.tagName[1] : '3';
+      link.dataset.level = target.tagName[1];
       link.textContent = target.innerText.replace(/\s+/g, ' ').trim();
       link.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        if (target.tagName === 'SUMMARY') target.parentElement.open = true;
         setAccess(false, target);
       });
       item.append(link);
@@ -1922,7 +1917,7 @@ html[data-access-contrast=dark] :is(.brand-statement,.chapter-head:not(.chapter-
       accessStatus.textContent = tr('accessSpeechError');
       return;
     }
-    const lines = [...document.querySelectorAll('main h1, main h2, main p, .values-boxes li, main .tile, main a, .footer__commitment summary, .footer__commitment[open] p, .footer li a')]
+    const lines = [...document.querySelectorAll('main h1, main h2, main p, .values-boxes li, main .tile, main a, .footer__commitment h2, .footer__commitment p, .footer li a')]
       .filter(el => el.getClientRects().length && !el.closest('[aria-hidden=true]'))
       .map(el => (el.getAttribute('aria-label') || el.textContent).trim())
       .filter(Boolean);
